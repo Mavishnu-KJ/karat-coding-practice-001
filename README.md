@@ -47,8 +47,11 @@ Refer https://funkynshot.blogspot.com/p/karat-practice-2026.html
 12. Valid Nonogram / Sudoku Row-Column Validator
     Part 1: Validate whether a N x N matrix contains numbers 1..N in every row and column.
     Part 2: Validate whether rows and columns of a 0/1 grid match given run-length clue instructions.
-    Yes, these 12 problems are more than enough to clear a pure coding Karat round. You have captured almost the entire core question bank that Karat rotates for senior Java backend roles.
-    Why This List Covers Your Bases
+
+
+Yes, these 12 problems are more than enough to clear a pure coding Karat round. You have captured almost the entire core question bank that Karat rotates for senior Java backend roles.
+
+-Why This List Covers Your Bases
 
     Complete Pattern Coverage. Your list hits every major algorithmic bucket Karat tests: HashMap/HashSet grouping (#1, #2, #10), sliding time windows (#1, #9), DAG/graph traversal (#3, #4), 2D grid DFS/BFS/backtracking (#5, #6, #12), string/stack parsing (#7, #8), and sparse data representations (#11).
     Exact Progressive Structure. Every single item on your list mirrors Karat's actual two-part escalation format, where Part 1 tests clean data modeling and Part 2 tests edge-case logic or graph/grid expansion.
@@ -57,7 +60,7 @@ Refer https://funkynshot.blogspot.com/p/karat-practice-2026.html
 While your 12 problems cover roughly 90% of Karat's coding pool, two small variants also show up frequently and take minimal extra effort to review:
 Resource / Recipe Matching ("Which Robots Can We Build?"). Given a string of required parts ("arms,legs,head") and an inventory list ("robotA:arms"), group parts with Map<String, Set<String>> and match subsets using Set.containsAll() (and handle part quantities in Part 2).
 
-Alert / Threshold Rate-Limiter Logs. Given timestamped server error or API logs, find users or endpoints that triggered K errors within T seconds and group overlapping alert windows. (If you already master #1 Badge Access and #9 Meeting Rooms, you can solve this automatically).
+- Alert / Threshold Rate-Limiter Logs. Given timestamped server error or API logs, find users or endpoints that triggered K errors within T seconds and group overlapping alert windows. (If you already master #1 Badge Access and #9 Meeting Rooms, you can solve this automatically).
 How to Practice These 12 Problems Before Your Interview
 
     Aim for 10–12 minutes on Part 1. Never spend 25 minutes perfecting Part 1. Get a clean, working Map/Set solution running against the provided test cases fast so you have 35+ minutes left for Part 2 and Part 3.
