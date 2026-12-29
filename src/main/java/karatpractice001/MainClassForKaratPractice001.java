@@ -133,6 +133,9 @@ Expected Output:
         System.out.println("PART 1 RESULT");
         System.out.println(part1ResultMap);
 
+        //Time complexity : O(n), Space Complexity : O(u)
+        //n - number of records, u - number of unique employees
+
 
     }
 
