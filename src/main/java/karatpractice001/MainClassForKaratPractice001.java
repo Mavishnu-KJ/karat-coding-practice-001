@@ -1,6 +1,6 @@
-package karatpractice0001;
+package karatpractice001;
 
-public class MainClassForKaratPractice0001 {
+public class MainClassForKaratPractice001 {
 
     //Template class
     public static void main(String[] args){
