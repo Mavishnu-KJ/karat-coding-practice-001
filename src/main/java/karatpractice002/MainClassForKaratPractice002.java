@@ -217,6 +217,10 @@ public class MainClassForKaratPractice002 {
                 "/start", "/pink", "/register", "/orange", "/red", "a"
         );
 
+        List<String> listOfStringsInUser2 = Arrays.asList(
+                "a", "/one", "/two"
+        );
+
         List<String> listOfStringsInUser3 = Arrays.asList(
                 "/pink", "/orange", "/yellow", "/plum", "/blue", "/tan", "/red", "/amber", "/HotRodPink", "/CornflowerBlue", "/LightGoldenRodYellow", "/BritishRacingGreen"
         );
@@ -239,6 +243,10 @@ public class MainClassForKaratPractice002 {
         System.out.println(part2ResultList);
         //Time Complexity : O(m*n)
         //Space Complexity : O(m*n)
+
+        List<String> part2ResultList1 = findContiguousHistory(listOfStringsInUser0, listOfStringsInUser2);
+        System.out.println("PART 2 RESULT");
+        System.out.println(part2ResultList1);
 
     }
 
