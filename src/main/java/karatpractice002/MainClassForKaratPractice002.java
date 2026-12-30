@@ -56,6 +56,88 @@ public class MainClassForKaratPractice002 {
 
     */
 
+    /*
+    Part 2: Longest Contiguous Browsing History (Follow-Up)
+    We have some clickstream data that we gathered on our client's website. Using cookies, we collected snippets of users' anonymized URL histories while they browsed the site. The histories are in chronological order, and no URL was visited more than once per person.
+    Write a function that takes two users' browsing histories as input (List<String> user1, List<String> user2) and returns the longest contiguous sequence of URLs that appears in both users' histories. If there is no shared sequence, return an empty list [].
+    Example Inputs:
+    user0 = ["/start", "/green", "/blue", "/pink", "/register", "/orange", "/one/two"]
+    user1 = ["/start", "/pink", "/register", "/orange", "/red", "a"]
+    user2 = ["a", "/one", "/two"]
+    user3 = ["/pink", "/orange", "/yellow", "/plum", "/blue", "/tan", "/red", "/amber", "/HotRodPink", "/CornflowerBlue", "/LightGoldenRodYellow", "/BritishRacingGreen"]
+    user4 = ["/pink", "/orange", "/amber", "/BritishRacingGreen", "/plum", "/blue", "/tan", "/red", "/lavender", "/HotRodPink", "/CornflowerBlue", "/LightGoldenRodYellow"]
+    user5 = ["a"]
+    user6 = ["/pink", "/orange", "/six", "/plum", "/seven", "/tan", "/red", "/amber"]
+
+    Sample Test Cases:
+
+        findContiguousHistory(user0, user1) \(\rightarrow \) ["/pink", "/register", "/orange"]
+        findContiguousHistory(user0, user2) \(\rightarrow \) [] (note: "/one/two" is not equal to "/one", "/two")
+        findContiguousHistory(user2, user1) \(\rightarrow \) ["a"]
+        findContiguousHistory(user5, user2) \(\rightarrow \) ["a"]
+        findContiguousHistory(user3, user4) \(\rightarrow \) ["/plum", "/blue", "/tan", "/red"]
+        findContiguousHistory(user4, user3) \(\rightarrow \) ["/plum", "/blue", "/tan", "/red"]
+        findContiguousHistory(user3, user6) \(\rightarrow \) ["/tan", "/red", "/amber"]
+
+    */
+
+    public static List<String> findContiguousHistory(List<String> user1List, List<String> user2List){
+
+        //user1 = ["/start", "/green", "/blue", "/pink", "/register", "/orange", "/one/two"]
+        //user2 = ["/start", "/pink", "/register", "/orange", "/red", "a"]
+
+        int m = user1List.size();
+        int n = user2List.size();
+
+        //DP 2D array
+        int[][] dp = new int[m+1][n+1];
+
+        //Tracking and filling DP
+        int maxLength = 0;
+        int endIndexInUser1 = 0;
+
+        /*
+                " "          start   pink    register    orange  red    a
+        ""       0              0       0       0           0       0   0
+        start                   1
+        green
+        blue
+        pink                            1
+        register                                2
+        orange                                              3
+        one/two
+
+        */
+
+        //for loop - start
+        for(int i=1; i<=m; i++){
+
+            for(int j=1; j<=n; j++){
+
+                if(user1List.get(i-1).equals(user2List.get(j-1))){
+                    dp[i][j] = dp[i-1][j-1] + 1;
+                }
+
+                if(dp[i][j] > maxLength){
+                    maxLength = dp[i][j];
+                    endIndexInUser1 = i;
+                }
+
+            }
+
+        }
+        //for loop - end
+
+        //Result list
+        List<String> resultList = new ArrayList<>();
+
+        for(int i=endIndexInUser1-maxLength; i<endIndexInUser1; i++){
+            resultList.add(user1List.get(i));
+        }
+
+        return resultList;
+    }
+
     public static Map<String, Integer> countDomainVisits(List<String> listOfCountWithDomainString){
 
         //LISTEN
@@ -125,6 +207,38 @@ public class MainClassForKaratPractice002 {
         //Time Complexity : O(n*l), n - number of Strings, l-average number of domains/subdomains
         //Space Complexity : O(u), u - number of unique domains/subdomains
 
+        //PART 2
+        //LISTEN
+        List<String> listOfStringsInUser0 = Arrays.asList(
+                "/start", "/green", "/blue", "/pink", "/register", "/orange", "/one/two"
+        );
+
+        List<String> listOfStringsInUser1 = Arrays.asList(
+                "/start", "/pink", "/register", "/orange", "/red", "a"
+        );
+
+        List<String> listOfStringsInUser3 = Arrays.asList(
+                "/pink", "/orange", "/yellow", "/plum", "/blue", "/tan", "/red", "/amber", "/HotRodPink", "/CornflowerBlue", "/LightGoldenRodYellow", "/BritishRacingGreen"
+        );
+
+        List<String> listOfStringsInUser4 = Arrays.asList(
+                "/pink", "/orange", "/amber", "/BritishRacingGreen", "/plum", "/blue", "/tan", "/red", "/lavender", "/HotRodPink", "/CornflowerBlue", "/LightGoldenRodYellow"
+        );
+
+        List<String> listOfStringsInUser5 = Arrays.asList(
+                "a"
+        );
+
+        List<String> listOfStringsInUser6 = Arrays.asList(
+                "/pink", "/orange", "/six", "/plum", "/seven", "/tan", "/red", "/amber"
+        );
+
+
+        List<String> part2ResultList = findContiguousHistory(listOfStringsInUser0, listOfStringsInUser1);
+        System.out.println("PART 2 RESULT");
+        System.out.println(part2ResultList);
+        //Time Complexity : O(m*n)
+        //Space Complexity : O(m*n)
 
     }
 
